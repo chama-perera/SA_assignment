@@ -1,0 +1,337 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+
+% Page setup
+\geometry{margin=1in}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{NexusEnroll Documentation}
+\lhead{Software Architecture}
+\rfoot{Page \thepage}
+
+% Code listing setup
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false
+}
+
+% Title formatting
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries NexusEnroll}\\[0.5cm]
+    {\Large Modern University Course Enrollment System}\\[1cm]
+    
+    \vspace{1cm}
+    
+    {\large\textbf{Software Architecture Assignment}}\\[0.5cm]
+    {\large SCS 2303 - Software Architecture}\\[0.5cm]
+    {\large University of Colombo School of Computing}\\[1cm]
+    
+    \vspace{2cm}
+    
+    {\large\textbf{Author:}}\\[0.3cm]
+    {\large [Your Name]}\\[0.5cm]
+    {\large [Student ID]}\\[1cm]
+    
+    \vspace{2cm}
+    
+    {\large\textbf{Date:}}\\[0.3cm]
+    {\large \today}\\[1cm]
+    
+    \vfill
+    
+    {\large\textbf{Abstract}}\\[0.3cm]
+    \begin{minipage}{0.8\textwidth}
+    \centering
+    \small
+    This document provides comprehensive documentation for the NexusEnroll system, a modern course enrollment platform designed to replace the legacy LegacyEnroll system at Nexus University. The system implements a 3-tier architecture with multiple design patterns to ensure scalability, maintainability, and user-friendly experience.
+    \end{minipage}
+    
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Project Overview}
+NexusEnroll is a modern, flexible, and scalable course enrollment system designed to replace the legacy "LegacyEnroll" system at Nexus University. The existing system has been in use for over 20 years and presents significant challenges in terms of maintainability, performance, and user experience.
+
+\subsection{Problem Statement}
+The legacy system exhibits several critical issues:
+\begin{itemize}
+    \item \textbf{Maintainability Issues}: 20+ years of accumulated legacy code
+    \item \textbf{Performance Problems}: Slow response times due to outdated architecture
+    \item \textbf{Limited Features}: No real-time updates, mobile access, or modern interface
+    \item \textbf{Monolithic Structure}: Difficult to scale and modify
+\end{itemize}
+
+\subsection{Solution Approach}
+NexusEnroll addresses these challenges through:
+\begin{itemize}
+    \item \textbf{3-Tier Architecture}: Clear separation of concerns
+    \item \textbf{Modern Design Patterns}: Factory Method, Strategy, Observer, Facade
+    \item \textbf{Scalable Design}: Easy to extend and modify
+    \item \textbf{Real-time Capabilities}: Live updates and notifications
+\end{itemize}
+
+\section{System Architecture}
+
+\subsection{3-Tier Architecture Design}
+The system follows a traditional 3-tier architecture pattern:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tier} & \textbf{Components} \\
+\hline
+Presentation Layer & Console Interface, User Input/Output \\
+\hline
+Business Logic Layer & Models, Services, Validation Rules \\
+\hline
+Data Layer & DataStore, Repositories, Data Access \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Design Patterns Implementation}
+
+\subsubsection{Factory Method Pattern}
+Used for creating different types of users (Student, Faculty, Admin) with a common interface.
+
+\subsubsection{Strategy Pattern}
+Implements different enrollment validation strategies (prerequisites, capacity, time conflicts).
+
+\subsubsection{Observer Pattern}
+Handles notifications and alerts for waitlist updates and system events.
+
+\subsubsection{Facade Pattern}
+Provides simplified interfaces for complex subsystems.
+
+\subsubsection{Repository Pattern}
+Abstracts data access operations for different entities.
+
+\subsubsection{Template Method Pattern}
+Defines common behavior in the User abstract class.
+
+\section{User Modules}
+
+\subsection{Student Module}
+The student module provides the following core functionalities:
+
+\begin{enumerate}
+    \item \textbf{Course Catalogue Browse}
+    \begin{itemize}
+        \item Search by department, course number, keyword, instructor
+        \item Real-time course information display
+        \item Prerequisite checking
+    \end{itemize}
+    
+    \item \textbf{Registration and Enrollment}
+    \begin{itemize}
+        \item Add/drop courses with validation
+        \item Prerequisite verification
+        \item Capacity and time conflict checking
+    \end{itemize}
+    
+    \item \textbf{Personal Schedule Management}
+    \begin{itemize}
+        \item View current and past semester schedules
+        \item Calendar-like interface
+        \item Schedule optimization
+    \end{itemize}
+    
+    \item \textbf{Academic Progress Tracking}
+    \begin{itemize}
+        \item Completed courses and grades
+        \item GPA calculation
+        \item Degree requirement tracking
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Faculty Module}
+Faculty members can:
+\begin{itemize}
+    \item Manage course offerings and content
+    \item View enrolled student lists and grades
+    \item Set office hours and class schedules
+    \item Provide academic advising
+\end{itemize}
+
+\subsection{Admin Module}
+Administrators have access to:
+\begin{itemize}
+    \item System-wide user management
+    \item Course and department administration
+    \item Student records and academic standing
+    \item Reporting and analytics
+\end{itemize}
+
+\section{Technical Implementation}
+
+\subsection{Technology Stack}
+\begin{itemize}
+    \item \textbf{Programming Language}: Python 3.x
+    \item \textbf{Architecture}: 3-Tier Architecture
+    \item \textbf{Design Patterns}: Multiple patterns for flexibility
+    \item \textbf{Data Storage}: In-memory storage (prototype)
+    \item \textbf{Interface}: Console-based application
+\end{itemize}
+
+\subsection{Core Components}
+
+\subsubsection{Business Logic Layer}
+\begin{itemize}
+    \item \textbf{Models}: User, Student, Faculty, Admin, Course
+    \item \textbf{Services}: Enrollment, Course Management, User Management
+    \item \textbf{Validation}: Business rules and constraints
+\end{itemize}
+
+\subsubsection{Data Layer}
+\begin{itemize}
+    \item \textbf{DataStore}: Central in-memory storage
+    \item \textbf{Repositories}: Data access abstraction
+    \item \textbf{Entities}: Student, Faculty, Admin, Course objects
+\end{itemize}
+
+\subsubsection{Presentation Layer}
+\begin{itemize}
+    \item \textbf{Console Interface}: User interaction
+    \item \textbf{Menu System}: Navigation and options
+    \item \textbf{Input Validation}: User input handling
+\end{itemize}
+
+\section{Current Development Status}
+
+\subsection{Completed Features}
+\begin{itemize}
+    \item Basic project structure and architecture
+    \item Core models and data layer foundation
+    \item Repository pattern implementation
+    \item Basic user management system
+\end{itemize}
+
+\subsection{In Progress}
+\begin{itemize}
+    \item Student enrollment services
+    \item Course management functionality
+    \item Business logic implementation
+\end{itemize}
+
+\subsection{Planned Features}
+\begin{itemize}
+    \item Faculty and Admin modules
+    \item Advanced validation rules
+    \item Real-time notifications
+    \item Enhanced user interface
+    \item Comprehensive testing suite
+\end{itemize}
+
+\section{Key Features}
+
+\subsection{Enrollment System}
+\begin{itemize}
+    \item \textbf{Prerequisite Validation}: Automatic checking of course requirements
+    \item \textbf{Capacity Management}: Handling of full courses and waitlists
+    \item \textbf{Time Conflict Detection}: Prevention of schedule overlaps
+    \item \textbf{Real-time Updates}: Live enrollment status
+\end{itemize}
+
+\subsection{Course Management}
+\begin{itemize}
+    \item \textbf{Dynamic Course Catalogue}: Advanced search and filter options
+    \item \textbf{Instructor Assignment}: Faculty course management
+    \item \textbf{Schedule Optimization}: Conflict-free scheduling
+    \item \textbf{Prerequisite Tracking}: Course dependency management
+\end{itemize}
+
+\subsection{User Management}
+\begin{itemize}
+    \item \textbf{Role-based Access}: Student, Faculty, Admin permissions
+    \item \textbf{Profile Management}: User information and preferences
+    \item \textbf{Academic Tracking}: Progress monitoring and reporting
+    \item \textbf{Notification System}: Alerts and updates
+\end{itemize}
+
+\section{Development Guidelines}
+
+\subsection{Code Standards}
+\begin{itemize}
+    \item Follow PEP 8 Python style guide
+    \item Implement comprehensive error handling
+    \item Write clear documentation and comments
+    \item Use type hints for better code clarity
+\end{itemize}
+
+\subsection{Design Principles}
+\begin{itemize}
+    \item \textbf{SOLID Principles}: Single responsibility, Open/closed, etc.
+    \item \textbf{DRY Principle}: Don't repeat yourself
+    \item \textbf{KISS Principle}: Keep it simple, stupid
+    \item \textbf{Separation of Concerns}: Clear layer boundaries
+\end{itemize}
+
+\section{Future Enhancements}
+
+\subsection{Phase 2 Features}
+\begin{itemize}
+    \item Web-based interface
+    \item Mobile application
+    \item Database integration
+    \item Advanced analytics
+    \item Integration with external systems
+\end{itemize}
+
+\subsection{Scalability Considerations}
+\begin{itemize}
+    \item Microservices architecture
+    \item Cloud deployment
+    \item Load balancing
+    \item Caching mechanisms
+    \item API development
+\end{itemize}
+
+\section{Conclusion}
+
+NexusEnroll represents a significant modernization effort for Nexus University's course enrollment system. By implementing modern software architecture principles and design patterns, the system provides a solid foundation for future enhancements while addressing the limitations of the legacy system.
+
+The 3-tier architecture ensures maintainability and scalability, while the implementation of multiple design patterns provides flexibility and extensibility. The console-based prototype demonstrates the core functionality and serves as a proof of concept for the full system.
+
+\section{References}
+
+\begin{enumerate}
+    \item Gamma, E., Helm, R., Johnson, R., \& Vlissides, J. (1994). Design Patterns: Elements of Reusable Object-Oriented Software.
+    \item Martin, R. C. (2000). Design Principles and Design Patterns.
+    \item Python Software Foundation. (2023). PEP 8 -- Style Guide for Python Code.
+\end{enumerate}
+
+\end{document} 
